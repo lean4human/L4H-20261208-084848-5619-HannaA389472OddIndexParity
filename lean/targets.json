@@ -24,6 +24,30 @@
           "value": "这条猜想刻画了由二次项与三次项之和作代换所定义的级数的系数奇偶规律。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 the index is 1 and the coefficient is 1. At the first included n=2 the index is 3 and the coefficient is 2.",
+        "correspondence": {
+          "conclusion": "The integer remainder modulo 2 is zero at every odd coefficient index at least 3.",
+          "correspondence": "Multiplication by x² gives the displayed Lean equation. The inner polynomial has zero constant coefficient, and the normalized integer solution is unique.",
+          "definitions": "PowerSeries ℤ represents ℤ[[x]]. The coefficient map coeff m reads the term a(m), and A.subst (X ^ 2 + X ^ 3) represents A(x²+x³).",
+          "hypotheses": "OEIS Formula (1) gives the substitution equation, the expansion starts at degree one, and the data and PARI seed give a(1)=a(2)=1.",
+          "reviewer": "site-review-AhnS2mqe28ZIAlizBgs_dGTa9uwBXyyG12rmUFW6-k8",
+          "scope": "The first %C conjecture asks for all n > 1. The second %C conjecture concerns a(3n−1) modulo 3 and has its own registration.",
+          "source_statement": "The first conjecture in the Comments of OEIS A389472 asks whether a(2n−1) is zero modulo 2 for every n > 1."
+        },
+        "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution for integer formal series, substitution and coefficient extraction.",
+        "domains": "A ranges over formal power series in one variable over the integers. The coefficient index and conjecture parameter are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8b9cc2b4aeb0563d908e102b9b8c4dac16559720899a37697e5ac67ec5a61113",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30d7ca363a6f8e070b2ba5d575a8d849cdba705598c2585ec2f27a5721fafaa2"
+        },
+        "nonvacuity": "Extracting degree m+2 for m ≥ 3 gives a recursion involving only indices k ≤ floor((m+2)/2) < m. The three initial coefficients satisfy the low-degree identities. The fixed Lean statements generating_equation and generating_unique verify existence and uniqueness with these seeds.",
+        "preparer": "site-publication-a60028b39f66370b9f3aa69a9e5ce182704f5cc5",
+        "reviewer": "site-review-AhnS2mqe28ZIAlizBgs_dGTa9uwBXyyG12rmUFW6-k8",
+        "source_sha256": "0238e3420ef8901ff41ae5bdd33cb4f0a5991336fef43ab14f2c1cb7bd6429ce",
+        "target_digest": "29db00dcf3f140cbe6a81c374710e85ce22945a990f96b5f8f2f7b346a690832"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a60028b39f66370b9f3aa69a9e5ce182704f5cc5",
         "sha256": "0238e3420ef8901ff41ae5bdd33cb4f0a5991336fef43ab14f2c1cb7bd6429ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29db00dcf3f140cbe6a81c374710e85ce22945a990f96b5f8f2f7b346a690832"
     }
   }

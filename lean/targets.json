@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084848-5619-HannaA389472OddIndexParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the coefficient sequence of OEIS A389472. Is it true that for every natural number $n>1$,\n\n$$\na(2n-1)\\equiv 0\\pmod{2}.\n$$",
+          "title": "Hanna’s odd-index parity conjecture for OEIS A389472",
+          "value": "The conjecture identifies a parity pattern in the coefficients of a series defined by composition with a quadratic-plus-cubic polynomial."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A389472 的系数数列。是否对每个满足 $n>1$ 的自然数，均有\n\n$$\na(2n-1)\\equiv 0\\pmod{2}.\n$$",
+          "title": "Hanna 关于 OEIS A389472 奇数下标项的模 2 猜想",
+          "value": "这条猜想刻画了由二次项与三次项之和作代换所定义的级数的系数奇偶规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389472 revision 7, Comments (%C), “Conjecture: a(2*n-1) = 0 (mod 2) for n > 1.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the conjecture in OEIS A389472 on 15 October 2025. TrureTuring proves the congruence for every natural number n > 1 in D5.S1.Recurrence.Parity.SquareCubeSubstitutionOddIndexParity.hanna_conjecture at revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "revision": "a60028b39f66370b9f3aa69a9e5ce182704f5cc5",
+        "sha256": "0238e3420ef8901ff41ae5bdd33cb4f0a5991336fef43ab14f2c1cb7bd6429ce"
+      },
+      "state": "preparing",
+      "target_digest": "29db00dcf3f140cbe6a81c374710e85ce22945a990f96b5f8f2f7b346a690832"
+    }
+  }
 }

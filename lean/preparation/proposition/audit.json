@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series begins in degree 1. Degree 0 is the zero constant coefficient.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient map on PowerSeries ℤ retrieves exactly the integer sequence values.",
+      "definitions": "The indeterminate X is the degree-one monomial. The degree-zero coefficient is constantCoeff A.",
+      "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution for integer formal series, substitution and coefficient extraction.",
+      "hypotheses": "The original generating series is a sum starting at index 1, so its constant term is zero.",
+      "nonvacuity": "Extracting degree m+2 for m ≥ 3 gives a recursion involving only indices k ≤ floor((m+2)/2) < m. The three initial coefficients satisfy the low-degree identities. The fixed Lean statements generating_equation and generating_unique verify existence and uniqueness with these seeds.",
+      "quantifiers": "A ranges over formal power series in one variable over the integers. The coefficient index and conjecture parameter are natural numbers.",
+      "scope_and_credit": "The series and its indexing are specified in Hanna's Formula introduction and Offset 1,3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Comparing degree 2 forces a(1)=1. Degrees 3 and 4 give identities and leave a(2) free. The displayed a(2)=1 fixes it.",
+      "clause": "normalized-substitution-equation",
+      "conclusion": "The equation and normalization select exactly the source series.",
+      "definitions": "The inner series X²+X³ has zero constant coefficient, so formal substitution is defined coefficientwise.",
+      "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution for integer formal series, substitution and coefficient extraction.",
+      "hypotheses": "Clearing x² from Formula (1) gives exactly X²(A+1)=A(X²+X³). The printed expansion and PARI seed select the coefficients 1,1.",
+      "nonvacuity": "Extracting degree m+2 for m ≥ 3 gives a recursion involving only indices k ≤ floor((m+2)/2) < m. The three initial coefficients satisfy the low-degree identities. The fixed Lean statements generating_equation and generating_unique verify existence and uniqueness with these seeds.",
+      "quantifiers": "The equation is an identity of full formal power series and applies in every degree.",
+      "scope_and_credit": "The substitution equation comes from Hanna's Formula (1) and the seed from the entry's Example and PARI code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the index is 1 and the coefficient is 1. At the first included n=2 the index is 3 and the coefficient is 2.",
+      "clause": "odd-index-parity",
+      "conclusion": "The target asserts the first %C conjecture, a(2n−1) ≡ 0 mod 2, for the full stated range.",
+      "definitions": "Integer remainder % 2 is zero exactly when the coefficient is divisible by 2.",
+      "dependencies": "The target uses Mathlib.RingTheory.PowerSeries.Substitution for integer formal series, substitution and coefficient extraction.",
+      "hypotheses": "The coefficient belongs to the normalized OEIS series and the original index bound is n > 1.",
+      "nonvacuity": "Extracting degree m+2 for m ≥ 3 gives a recursion involving only indices k ≤ floor((m+2)/2) < m. The three initial coefficients satisfy the low-degree identities. The fixed Lean statements generating_equation and generating_unique verify existence and uniqueness with these seeds.",
+      "quantifiers": "For every natural n > 1, the index 2n−1 is at least 3. Every odd natural index at least 3 occurs this way.",
+      "scope_and_credit": "The first %C conjecture asks for all n > 1. The second %C conjecture concerns a(3n−1) modulo 3 and has its own registration. Paul D. Hanna added the two congruences in revision 3 of OEIS A389472 on 15 October 2025. Revision 7, dated 17 October 2025, preserves them. The fixed TrureTuring proof of the modulo-two conjecture is SquareCubeSubstitutionOddIndexParity.hanna_conjecture at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30d7ca363a6f8e070b2ba5d575a8d849cdba705598c2585ec2f27a5721fafaa2",
+  "repository": "lean4human/L4H-20261208-084848-5619-HannaA389472OddIndexParity",
+  "reviewer_operation": "site-review-AhnS2mqe28ZIAlizBgs_dGTa9uwBXyyG12rmUFW6-k8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three anchored clauses specify the source series, its normalization, and the complete modulo-two conclusion. The coefficient recursion matches all 41 printed terms, and the fixed Lean existence and uniqueness theorems establish that the target quantifies over precisely that series. The target covers the full unbounded index range of the first Comments conjecture.",
+  "source_digest": "0238e3420ef8901ff41ae5bdd33cb4f0a5991336fef43ab14f2c1cb7bd6429ce",
+  "target_id": "proposition"
+}
